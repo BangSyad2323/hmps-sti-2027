@@ -457,6 +457,11 @@
   transform: rotate(45deg);
 }
   </style>
+
+  <script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="bg-armyBase bg-grid-light selection:bg-goldBrand/40 selection:text-darkNav">
   <!-- LOADING SCREEN -->
@@ -1162,7 +1167,7 @@ window.addEventListener('pointerdown', (e) => {
     misiItems.forEach((item, index) => {
       triggerImpact(misiCard, () => {
         item.classList.add('revealed');
-      }, 550 + index * 380);
+      }, 900 + index * 380);
     });
   }
 
@@ -1177,7 +1182,7 @@ const shotObserver = new IntersectionObserver((entries) => {
   });
 }, {
   rootMargin: '-25% 0px -25% 0px', // Memotong area atas & bawah 25%, jadi hanya trigger di tengah
-  threshold: 0.2
+  threshold: 0.5
 });
 
 shotObserver.observe(arena);
