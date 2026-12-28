@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMPS STI | ITB Semarang — Open Recruitment</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            armyBase: '#3B462C',      // Background Utama
+            darkNav: '#141910',       // Navbar Dark
+            deepCard: '#212819',      // Panel Gelap Kontras
+            creamLight: '#F4F1E8',    // Section Terang Kontras (senada feed IG)
+            creamSoft: '#E8E3D5',
+            goldBrand: '#DFC06B',     // Aksen Gold HMPS
+            mintSoft: '#A3C9A8',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS & Animations -->
+  <style>
+    body {
+      background-color: #3B462C;
+      color: #F4F1E8;
+      overflow-x: hidden;
+    }
+
+    /* Pola Kotak-Kotak (Dipertahankan) */
+    .bg-grid-light {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 232, 0.08) 1px, transparent 1px);
+    }
+
+    .bg-grid-dark {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(59, 70, 44, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 70, 44, 0.08) 1px, transparent 1px);
+    }
+
+    /* Hover Lift */
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cursor Blink */
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Efek Kursor Bulat Gelap (Desktop Only) */
+/* Efek Spotlight / Glow Gradient Lembut (Desktop) */
+/* Efek Ambient Spotlight yang Smooth & Fluid (Desktop) */
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(223, 192, 107, 0.16) 0%,
+    rgba(20, 25, 16, 0.22) 35%,
+    transparent 68%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0; /* Sembunyi dulu sebelum mouse bergerak */
+  will-change: transform, opacity;
+  transition: opacity 0.4s ease;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-follower {
+    display: block;
+  }
+}
+
+.cursor-follower.is-visible {
+  opacity: 1;
+}
+
+.cursor-follower.is-hover {
+  background: radial-gradient(
+    circle,
+    rgba(223, 192, 107, 0.28) 0%,
+    rgba(20, 25, 16, 0.28) 38%,
+    transparent 70%
+  );
+}
+
+
+
+/* Sedikit melebar saat menyentuh tombol/link */
+
+/* Efek Tap/Klik Gradient Lembut (Mobile & Desktop) */
+.tap-ripple {
+  position: fixed;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(20, 25, 16, 0.5) 0%,
+    rgba(223, 192, 107, 0.18) 45%,
+    transparent 70%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.35);
+  animation: rippleSoft 0.65s ease-out forwards;
+  z-index: 9998;
+}
+
+@keyframes rippleSoft {
+  to {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Efek Flash/Percikan saat Teks Muncul */
+.impact-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(223, 192, 107, 0.35), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 15;
+}
+
+.impact-flash.hit {
+  animation: flashHit 0.35s ease-out forwards;
+}
+
+@keyframes flashHit {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Efek Getar (Recoil) pada Kartu */
+.card-shake {
+  animation: cardShake 0.28s ease-in-out;
+}
+
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(6px); }
+  50% { transform: translateX(-5px); }
+  75% { transform: translateX(3px); }
+}
+
+/* Teks yang awalnya tersembunyi */
+.shot-text {
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(4px);
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.shot-text.revealed {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+
+
+
+/* 3D Cylindrical / Lingkaran Carousel khusus Mobile (HP) */
+/* Efek Pilih Skin Mobile Legends (Coverflow) khusus HP */
+@media (max-width: 639px) {
+  .benefit-viewport {
+    perspective: 1100px;
+    overflow: hidden;
+    padding: 18px 0;
+  }
+
+  .benefit-stage {
+    position: relative;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .benefit-card {
+    position: absolute;
+    width: 250px;
+    min-height: 215px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.45s ease,
+                box-shadow 0.45s ease,
+                border-color 0.45s ease;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  /* Kartu Tengah (Aktif / Terpilih) */
+  .benefit-card.is-center {
+    transform: translateX(0) translateZ(0) rotateY(0deg) scale(1);
+    opacity: 1;
+    z-index: 30;
+    border-color: rgba(223, 192, 107, 0.75);
+    box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65),
+                0 0 20px rgba(223, 192, 107, 0.15);
+  }
+
+  /* Kartu Kiri (Miring menghadap ke kanan/dalam) */
+  .benefit-card.is-left {
+    transform: translateX(-165px) translateZ(-90px) rotateY(22deg) scale(0.8);
+    opacity: 0.55;
+    z-index: 10;
+  }
+
+  /* Kartu Kanan (Miring menghadap ke kiri/dalam) */
+  .benefit-card.is-right {
+    transform: translateX(165px) translateZ(-90px) rotateY(-22deg) scale(0.8);
+    opacity: 0.55;
+    z-index: 10;
+  }
+}
+
+
+/* Loading Screen / Preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background-color: #141910; /* darkNav */
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+}
+
+/* Efek saat selesai loading: memudar & geser ke atas */
+#preloader.hide-loader {
+  opacity: 0;
+  transform: translateY(-20px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Animasi Progress Bar */
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3B462C, #DFC06B);
+  border-radius: 999px;
+  animation: fillBar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+  </style>
+</head>
+<body class="bg-armyBase bg-grid-light selection:bg-goldBrand/40 selection:text-darkNav">
+  <!-- LOADING SCREEN -->
+<div id="preloader">
+  <!-- Kotak Logo STI -->
+  <div class="w-16 h-16 rounded-2xl  flex items-center justify-center font-display font-bold \shadow-2xl mb-5 animate-pulse">
+    <img src="logo-hmps.png" alt="" srcset="">
+  </div>
+
+  <!-- Teks Status -->
+  <p class="font-mono text-xs text-creamLight/80 tracking-[0.25em] uppercase mb-3">
+    Loading HMPS STI...
+  </p>
+
+  <!-- Progress Bar Tipis -->
+  <div class="w-48 h-1 bg-creamLight/15 rounded-full overflow-hidden">
+    <div class="loader-bar-fill"></div>
+  </div>
+</div>
+
+  <!-- NAVBAR (TETAP DARK) -->
+  <header class="fixed top-0 w-full z-50 bg-darkNav/95 backdrop-blur-md border-b border-goldBrand/25 shadow-lg">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg  flex items-center justify-center font-display font-bold ">
+          <img src="logo-hmps.png" alt="" srcset="">
+        </div>
+        <div>
+          <span class="font-display font-bold text-white tracking-wide block leading-none">HMPS STI</span>
+          <span class="font-mono text-[10px] text-goldBrand">ITB Semarang</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-creamLight/80">
+        <a href="#tentang" class="hover:text-goldBrand transition">Tentang</a>
+        <a href="#benefit" class="hover:text-goldBrand transition">Benefit</a>
+        <a href="#divisi" class="hover:text-goldBrand transition">Divisi</a>
+        <a href="#proker" class="hover:text-goldBrand transition">Proker</a>
+        <a href="#daftar" class="hover:text-goldBrand transition">Alur Daftar</a>
+        <a href="#faq" class="hover:text-goldBrand transition">FAQ</a>
+      </nav>
+
+      <a href="#daftar" class="px-4 py-2 rounded-lg bg-goldBrand hover:bg-[#ebd183] text-darkNav font-bold text-sm transition shadow-md">
+        Daftar Sekarang
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (Background Utama #3B462C + Grid) -->
+ <section class="pt-32 pb-20 px-5 min-h-screen flex items-center">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="inline-flex items-center bg-darkNav border border-creamLight/20 rounded-sm overflow-hidden mb-6 shadow-md">
+        <span class="bg-goldBrand text-darkNav font-mono text-[11px] font-bold px-2.5 py-1 tracking-wider">
+          OPREC
+        </span>
+        <span class="font-mono text-xs text-creamLight px-3 py-1 tracking-wide">
+          HMPS STI • Periode 2026
+        </span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-creamLight leading-tight mb-5">
+        Tempat Belajar, Berjejaring, & <span class="text-goldBrand">Berkembang</span> Bareng Anak STI<span class="text-goldBrand cursor-blink">|</span>
+      </h1>
+
+      <p class="text-creamLight/85 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+        Wadah resmi mahasiswa Program Studi S1 Sistem Teknologi Informasi ITB Semarang untuk mengasah skill teknologi, memperluas relasi, dan membangun portofolio organisasi.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#daftar" class="px-6 py-3.5 rounded-xl bg-goldBrand hover:bg-[#ebd183] text-darkNav font-bold text-sm sm:text-base transition shadow-lg">
+          Gabung HMPS STI →
+        </a>
+
+        <!-- Tombol RUN Kecil (Hanya muncul di HP / md:hidden) -->
+        <button id="runTerminalBtn" type="button" class="md:hidden inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-darkNav hover:bg-[#1E2417] border border-goldBrand/50 text-goldBrand font-mono text-xs font-bold transition shadow-md active:scale-95">
+          <span>▶</span> Run
+        </button>
+      </div>
+    </div>
+
+    <!-- Code Terminal Decor (Di HP tersembunyi dulu, di Laptop tampil normal) -->
+    <div id="terminalWrapper" class="relative hidden md:block">
+      <div class="bg-darkNav rounded-2xl overflow-hidden border border-goldBrand/35 shadow-2xl">
+        <div class="bg-[#1B2216] px-4 py-3 border-b border-creamLight/10 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-goldBrand"></span>
+            <span class="w-3 h-3 rounded-full bg-mintSoft"></span>
+          </div>
+          <span class="font-mono text-xs text-creamLight/55">hmps_sti.config.js</span>
+        </div>
+
+        <!-- Konten Statis untuk Laptop/PC -->
+        <div class="hidden md:block p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-2 text-creamLight">
+          <p class="text-creamLight/45">// Identitas Organisasi</p>
+          <p><span class="text-mintSoft">const</span> <span class="text-goldBrand">hmpsSTI</span> = {</p>
+          <p class="pl-4">kampus: <span class="text-creamSoft">"ITB Semarang"</span>,</p>
+          <p class="pl-4">prodi: <span class="text-creamSoft">"S1 Sistem Teknologi Informasi"</span>,</p>
+          <p class="pl-4">ketua: <span class="text-creamSoft">"M. Ardhian Wicaksono"</span>,</p>
+          <p class="pl-4">bendahara: <span class="text-creamSoft">"Shella Dwi Amanda"</span>,</p>
+          <p class="pl-4">instagram: <span class="text-creamSoft">"@hmps.sti_itbsemarang"</span>,</p>
+          <p class="pl-4">status: <span class="text-goldBrand">"Menerima Anggota Baru"</span></p>
+          <p>};</p>
+        </div>
+
+        <!-- Konten Ketikan Dinamis untuk HP -->
+        <div id="mobileTerminalOutput" class="md:hidden p-6 font-mono text-xs leading-relaxed space-y-2 text-creamLight min-h-[210px]"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- 2. TENTANG KAMI & VISI MISI (KONTRAS TERANG / CREAM) -->
+ <section id="tentang" class="py-20 px-5 bg-creamLight bg-grid-dark text-darkNav reveal">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="font-mono text-xs text-armyBase font-bold tracking-widest uppercase">01 // Tentang Kami</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkNav mt-2">Mengenal HMPS STI</h2>
+      <p class="text-darkNav/75 mt-4 leading-relaxed">
+        HMPS STI adalah rumah bagi mahasiswa Sistem Teknologi Informasi ITB Semarang untuk menyalurkan aspirasi, berkolaborasi dalam proyek nyata, dan tumbuh bersama di bidang akademik maupun non-akademik.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6" id="visiMisiArena">
+      <!-- Visi -->
+      <div id="visiCard" class="relative overflow-hidden bg-darkNav text-creamLight p-8 rounded-2xl border-l-4 border-l-goldBrand flex flex-col justify-center shadow-lg card-hover min-h-[240px]">
+        <!-- Elemen Peluru & Flash -->
+        <span class="bullet-shot"></span>
+        <span class="impact-flash"></span>
+
+        <div class="flex items-center justify-between mb-3 relative z-10">
+          <span class="font-mono text-xs text-goldBrand uppercase">Visi Kami</span>
+          <span class="font-mono text-[10px] text-creamLight/35">TARGET // 01</span>
+        </div>
+
+        <blockquote id="visiText" class="shot-text relative z-10 font-display text-xl sm:text-2xl font-semibold leading-snug">
+          “Mewujudkan HMPS STI sebagai organisasi yang adaptif, inovatif, dan solid dalam mencetak mahasiswa teknologi yang berdaya saing.”
+        </blockquote>
+      </div>
+
+      <!-- Misi -->
+      <div id="misiCard" class="relative overflow-hidden bg-white p-8 rounded-2xl border border-armyBase/15 shadow-sm card-hover min-h-[240px]">
+        <!-- Elemen Peluru & Flash -->
+        <span class="bullet-shot"></span>
+        <span class="impact-flash"></span>
+
+        <div class="flex items-center justify-between mb-4 relative z-10">
+          <span class="font-mono text-xs text-armyBase font-bold uppercase">Misi Kami</span>
+          <span class="font-mono text-[10px] text-armyBase/40">TARGET // 02</span>
+        </div>
+
+        <ul class="relative z-10 space-y-4 text-darkNav/85 text-sm sm:text-base">
+          <li class="misi-item shot-text flex items-start gap-3">
+            <span class="font-mono text-armyBase font-bold">01</span>
+            <span>Membangun lingkungan belajar yang kolaboratif di bidang teknologi dan sistem informasi.</span>
+          </li>
+          <li class="misi-item shot-text flex items-start gap-3">
+            <span class="font-mono text-armyBase font-bold">02</span>
+            <span>Menjadi jembatan aspirasi yang aktif antara mahasiswa STI dan pihak program studi.</span>
+          </li>
+          <li class="misi-item shot-text flex items-start gap-3">
+            <span class="font-mono text-armyBase font-bold">03</span>
+            <span>Menghadirkan program kerja kreatif yang melatih kepemimpinan, komunikasi, dan kesiapan kerja.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tombol Replay opsional di bawah kartu -->
+    <div class="text-center mt-6">
+      <button id="replayShotBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-armyBase/10 hover:bg-armyBase/20 text-armyBase font-mono text-xs font-semibold transition">
+        <span>↻</span> Ulangi Efek
+      </button>
+    </div>
+  </div>
+</section>
+
+  <!-- 3. KENAPA HARUS GABUNG (KONTRAS GELAP #212819) -->
+  <!-- 3. KENAPA HARUS GABUNG (KONTRAS GELAP #212819) -->
+<section id="benefit" class="py-20 px-5 bg-deepCard text-creamLight reveal overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-10 sm:mb-12">
+      <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">02 // Value Proposition</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Kenapa Harus Gabung?</h2>
+    </div>
+
+    <!-- Pembungkus viewport membungkus benefitStage dengan benar -->
+    <div class="benefit-viewport sm:contents">
+      <div id="benefitStage" class="benefit-stage sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+        <div class="benefit-card is-center bg-armyBase/85 border border-creamLight/15 p-7  rounded-2xl card-hover" data-index="0">
+          <div class="w-11 h-11 rounded-xl bg-goldBrand/20 border border-goldBrand/40 flex items-center justify-center text-goldBrand font-mono font-bold mb-5">
+            </>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Upgrade Skill & Portofolio</h3>
+          <p class="text-creamLight/75 text-sm leading-relaxed">
+            Belajar langsung soal web, desain, manajemen acara, dan public speaking lewat kepanitiaan nyata.
+          </p>
+        </div>
+
+        <div class="benefit-card bg-armyBase/85 border border-creamLight/15 p-7 rounded-2xl card-hover" data-index="1">
+          <div class="w-11 h-11 rounded-xl bg-mintSoft/20 border border-mintSoft/40 flex items-center justify-center text-mintSoft font-mono font-bold mb-5">
+            { }
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Relasi & Koneksi Kating</h3>
+          <p class="text-creamLight/75 text-sm leading-relaxed">
+            Lebih dekat dengan kakak tingkat untuk sharing mata kuliah, proyek bareng, hingga info magang & kerja.
+          </p>
+        </div>
+
+        <div class="benefit-card bg-armyBase/85 border border-creamLight/15 p-7 rounded-2xl card-hover" data-index="2">
+          <div class="w-11 h-11 rounded-xl bg-goldBrand/20 border border-goldBrand/40 flex items-center justify-center text-goldBrand font-mono font-bold mb-5">
+            ★
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Pengalaman & Nilai Tambah CV</h3>
+          <p class="text-creamLight/75 text-sm leading-relaxed">
+            Bukti aktif berorganisasi di kampus yang jadi nilai plus saat melamar magang atau beasiswa.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analog Stick PS (Hanya muncul di HP / sm:hidden) -->
+    <div class="sm:hidden flex flex-col items-center mt-8 select-none">
+      <div class="relative w-36 h-16 rounded-full bg-darkNav border border-goldBrand/30 shadow-inner flex items-center justify-center touch-none" id="psAnalogTrack">
+        <button id="analogPrevBtn" type="button" class="relative z-30 -ml-2 mr-auto pl-3 pr-2 py-2 text-creamLight/60 active:text-goldBrand font-mono text-sm">◀</button>
+
+        <div id="psAnalogThumb" class="relative z-20 w-12 h-12 rounded-full bg-gradient-to-b from-[#2f3823] to-[#141910] border-2 border-goldBrand/70 shadow-lg flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none">
+          <div class="w-6 h-6 rounded-full border border-creamLight/20 bg-darkNav/60 pointer-events-none"></div>
+        </div>
+
+        <button id="analogNextBtn" type="button" class="relative z-30 ml-auto -mr-2 pl-2 pr-3 py-2 text-creamLight/60 active:text-goldBrand font-mono text-sm">▶</button>
+      </div>
+      <span class="font-mono text-[10px] text-creamLight/50 mt-2 tracking-widest uppercase">Geser Kiri / Kanan</span>
+    </div>
+  </div>
+</section>
+
+  <!-- 4. DIVISI / DEPARTEMEN (KEMBALI KE #3B462C + KARTU KONTRAS PUTIH/CREAM) -->
+  <section id="divisi" class="py-20 px-5 reveal">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">03 // Struktur Organisasi</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-creamLight mt-2">Pilih Divisi Sesuai Minatmu</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
+          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 01</span>
+          <h3 class="font-display text-lg font-bold mt-1 mb-2">BPH (Inti)</h3>
+          <p class="text-darkNav/75 text-sm leading-relaxed">Mengatur arah gerak organisasi, administrasi, dan keuangan (Ketua, Wakil, Sekretaris, Bendahara).</p>
+        </div>
+
+        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
+          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 02</span>
+          <h3 class="font-display text-lg font-bold mt-1 mb-2">PSDM</h3>
+          <p class="text-darkNav/75 text-sm leading-relaxed">Fokus pada pengembangan skill mahasiswa, kaderisasi, dan menjaga kekompakan anggota.</p>
+        </div>
+
+        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
+          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 03</span>
+          <h3 class="font-display text-lg font-bold mt-1 mb-2">Kominfo</h3>
+          <p class="text-darkNav/75 text-sm leading-relaxed">Mengelola desain grafis, konten media sosial, dokumentasi acara, dan publikasi digital.</p>
+        </div>
+
+        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
+          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 04</span>
+          <h3 class="font-display text-lg font-bold mt-1 mb-2">Humas / Riset</h3>
+          <p class="text-darkNav/75 text-sm leading-relaxed">Membangun relasi eksternal, kolaborasi antar kampus, dan riset teknologi terkini.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROGRAM KERJA (KONTRAS TERANG / CREAM) -->
+  <section id="proker" class="py-20 px-5 bg-creamLight bg-grid-dark text-darkNav reveal">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="font-mono text-xs text-armyBase font-bold tracking-widest uppercase">04 // Program Kerja</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkNav mt-2">Highlight Kegiatan Kami</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-darkNav text-creamLight p-6 rounded-2xl shadow-md card-hover">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-armyBase text-goldBrand font-mono text-xs mb-4">Edukasi</span>
+          <h3 class="font-display text-xl font-bold mb-2">Workshop & Tech Talk</h3>
+          <p class="text-creamLight/75 text-sm">Pelatihan praktis seputar pemrograman, UI/UX, hingga pengenalan teknologi industri.</p>
+        </div>
+
+        <div class="bg-darkNav text-creamLight p-6 rounded-2xl shadow-md card-hover">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-goldBrand/20 text-goldBrand font-mono text-xs mb-4">Bonding</span>
+          <h3 class="font-display text-xl font-bold mb-2">Makrab STI</h3>
+          <p class="text-creamLight/75 text-sm">Malam keakraban untuk mempererat solidaritas antara mahasiswa baru dan kakak tingkat.</p>
+        </div>
+
+        <div class="bg-darkNav text-creamLight p-6 rounded-2xl shadow-md card-hover">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-armyBase text-mintSoft font-mono text-xs mb-4">Sosial</span>
+          <h3 class="font-display text-xl font-bold mb-2">Pengabdian Masyarakat</h3>
+          <p class="text-creamLight/75 text-sm">Berbagi ilmu dan manfaat langsung kepada masyarakat sekitar sebagai wujud tridharma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ALUR PENDAFTARAN (KONTRAS GELAP #141910) -->
+  <section id="daftar" class="py-20 px-5 reveal">
+    <div class="max-w-5xl mx-auto bg-darkNav p-8 sm:p-12 rounded-3xl border border-goldBrand/35 shadow-2xl">
+      <div class="text-center mb-10">
+        <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">05 // Open Recruitment</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Alur Pendaftaran</h2>
+        <p class="text-creamLight/75 text-sm sm:text-base mt-2">Cukup 4 langkah mudah untuk resmi jadi bagian dari HMPS STI.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="bg-armyBase/45 p-5 rounded-xl border border-creamLight/10">
+          <span class="font-mono text-2xl font-bold text-goldBrand">01</span>
+          <h4 class="font-display font-bold text-white mt-2">Isi Formulir</h4>
+          <p class="text-creamLight/70 text-xs mt-1">Lengkapi data diri dan pilih divisi yang kamu minati.</p>
+        </div>
+        <div class="bg-armyBase/45 p-5 rounded-xl border border-creamLight/10">
+          <span class="font-mono text-2xl font-bold text-goldBrand">02</span>
+          <h4 class="font-display font-bold text-white mt-2">Wawancara Santai</h4>
+          <p class="text-creamLight/70 text-xs mt-1">Sesi ngobrol santai bareng pengurus buat saling kenal.</p>
+        </div>
+        <div class="bg-armyBase/45 p-5 rounded-xl border border-creamLight/10">
+          <span class="font-mono text-2xl font-bold text-goldBrand">03</span>
+          <h4 class="font-display font-bold text-white mt-2">Pengumuman</h4>
+          <p class="text-creamLight/70 text-xs mt-1">Cek hasil seleksi lewat grup atau Instagram resmi.</p>
+        </div>
+        <div class="bg-armyBase/45 p-5 rounded-xl border border-goldBrand/40">
+          <span class="font-mono text-2xl font-bold text-mintSoft">04</span>
+          <h4 class="font-display font-bold text-white mt-2">Welcome Party</h4>
+          <p class="text-creamLight/70 text-xs mt-1">Resmi dilantik dan mulai berkarya bareng HMPS STI!</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="https://instagram.com/hmps.sti_itbsemarang" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-goldBrand hover:bg-[#ebd183] text-darkNav font-bold text-base transition shadow-xl">
+          Isi Formulir Pendaftaran Sekarang →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ (KONTRAS #212819) -->
+  <section id="faq" class="py-20 px-5 bg-deepCard text-creamLight reveal">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">06 // FAQ</span>
+        <h2 class="font-display text-3xl font-bold text-white mt-2">Pertanyaan yang Sering Ditanyakan</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="bg-armyBase/60 border border-creamLight/15 rounded-xl p-5 group cursor-pointer">
+          <summary class="font-semibold text-white flex justify-between items-center list-none">
+            <span>Aku belum jago ngoding atau desain, boleh daftar nggak?</span>
+            <span class="text-goldBrand font-mono group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-creamLight/80 text-sm mt-3 leading-relaxed">
+            Boleh banget! HMPS STI justru jadi tempat buat belajar bareng dari nol. Yang paling penting adalah niat dan kemauan untuk berkembang.
+          </p>
+        </details>
+
+        <details class="bg-armyBase/60 border border-creamLight/15 rounded-xl p-5 group cursor-pointer">
+          <summary class="font-semibold text-white flex justify-between items-center list-none">
+            <span>Apakah masuk organisasi bakal mengganggu jadwal kuliah?</span>
+            <span class="text-goldBrand font-mono group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-creamLight/80 text-sm mt-3 leading-relaxed">
+            Nggak dong. Akademik tetap prioritas utama. Semua jadwal rapat dan kegiatan selalu menyesuaikan waktu kuliah mahasiswa.
+          </p>
+        </details>
+
+        <details class="bg-armyBase/60 border border-creamLight/15 rounded-xl p-5 group cursor-pointer">
+          <summary class="font-semibold text-white flex justify-between items-center list-none">
+            <span>Apakah ada biaya pendaftaran?</span>
+            <span class="text-goldBrand font-mono group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-creamLight/80 text-sm mt-3 leading-relaxed">
+            Gratis! Kamu nggak dipungut biaya apa pun untuk mendaftar sebagai anggota baru HMPS STI.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER (DARK) -->
+  <footer class="border-t border-goldBrand/20 bg-darkNav py-10 px-5">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-creamLight/70">
+      <div>
+        <span class="font-display font-bold text-white">HMPS STI ITB Semarang</span> — Kabinet Sinergi & Inovasi.
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://instagram.com/hmps.sti_itbsemarang" target="_blank" class="hover:text-goldBrand transition">
+          Instagram: @hmps.sti_itbsemarang
+        </a>
+        <a href="https://wa.me/6281234567890" target="_blank" class="hover:text-goldBrand transition">
+          Contact Person (WA)
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Reveal JavaScript -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+
+  <!-- Elemen Kursor -->
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<script>
+ const cursor = document.getElementById('cursorFollower');
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+let currentX = mouseX;
+let currentY = mouseY;
+let isVisible = false;
+
+window.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  if (!isVisible) {
+    cursor.classList.add('is-visible');
+    isVisible = true;
+  }
+});
+
+// Sembunyikan kalau mouse keluar dari jendela browser
+document.addEventListener('mouseleave', () => {
+  cursor.classList.remove('is-visible');
+  isVisible = false;
+});
+
+function animateCursor() {
+  // 0.08 bikin gerakannya jauh lebih lembut/fluid (nggak kaku)
+  currentX += (mouseX - currentX) * 0.08;
+  currentY += (mouseY - currentY) * 0.08;
+
+  // Pakai translate3d biar jalan mulus di GPU (60fps)
+  cursor.style.transform = `translate3d(${currentX - 180}px, ${currentY - 180}px, 0)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Efek saat hover tombol / link
+document.querySelectorAll('a, button, summary').forEach((el) => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('is-hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
+});
+
+// Efek tap/klik (tetap sama, tidak diubah)
+window.addEventListener('pointerdown', (e) => {
+  const ripple = document.createElement('span');
+  ripple.className = 'tap-ripple';
+  ripple.style.left = `${e.clientX}px`;
+  ripple.style.top = `${e.clientY}px`;
+  document.body.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 650);
+});
+</script>
+
+<script>
+  const runBtn = document.getElementById('runTerminalBtn');
+  const terminalWrapper = document.getElementById('terminalWrapper');
+  const mobileOutput = document.getElementById('mobileTerminalOutput');
+
+  const terminalLines = [
+    { cls: 'text-creamLight/45', html: '// Identitas Organisasi' },
+    { cls: '', html: '<span class="text-mintSoft">const</span> <span class="text-goldBrand">hmpsSTI</span> = {' },
+    { cls: 'pl-4', html: 'kampus: <span class="text-creamSoft">"ITB Semarang"</span>,' },
+    { cls: 'pl-4', html: 'prodi: <span class="text-creamSoft">"S1 Sistem Teknologi Informasi"</span>,' },
+    { cls: 'pl-4', html: 'ketua: <span class="text-creamSoft">"M. Ardhian Wicaksono"</span>,' },
+    { cls: 'pl-4', html: 'bendahara: <span class="text-creamSoft">"Shella Dwi Amanda"</span>,' },
+    { cls: 'pl-4', html: 'instagram: <span class="text-creamSoft">"@hmps.sti_itbsemarang"</span>,' },
+    { cls: 'pl-4', html: 'status: <span class="text-goldBrand">"Menerima Anggota Baru"</span>' },
+    { cls: '', html: '};' }
+  ];
+
+  let isTyping = false;
+
+  runBtn.addEventListener('click', async () => {
+  if (isTyping) return;
+  isTyping = true;
+
+  // Munculkan kotak terminal & reset isi
+  terminalWrapper.classList.remove('hidden');
+  mobileOutput.innerHTML = '';
+  runBtn.innerHTML = '<span>↻</span> Run';
+
+  // Tunggu sebentar sampai elemen tampil, lalu scroll halus tepat ke tengah terminal
+  await new Promise(res => setTimeout(res, 80));
+  terminalWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  for (const line of terminalLines) {
+    const p = document.createElement('p');
+    if (line.cls) p.className = line.cls;
+    mobileOutput.appendChild(p);
+
+    const tokens = line.html.match(/<[^>]+>|./g) || [];
+    let currentHTML = '';
+
+    for (const token of tokens) {
+      currentHTML += token;
+      p.innerHTML = currentHTML + '<span class="text-goldBrand cursor-blink">_</span>';
+      if (!token.startsWith('<')) {
+        await new Promise(res => setTimeout(res, 18));
+      }
+    }
+    p.innerHTML = currentHTML;
+    await new Promise(res => setTimeout(res, 90));
+  }
+
+  isTyping = false;
+});
+</script>
+
+<script>
+  const visiCard = document.getElementById('visiCard');
+  const misiCard = document.getElementById('misiCard');
+  const visiText = document.getElementById('visiText');
+  const misiItems = document.querySelectorAll('.misi-item');
+  const replayShotBtn = document.getElementById('replayShotBtn');
+  const arena = document.getElementById('visiMisiArena');
+
+  let hasFired = false;
+
+  function triggerImpact(card, onHit, delay = 0) {
+    setTimeout(() => {
+      const flash = card.querySelector('.impact-flash');
+
+      // Reset animasi
+      flash.classList.remove('hit');
+      card.classList.remove('card-shake');
+      void card.offsetWidth; // Reflow agar animasi bisa diputar ulang
+
+      // Langsung goyang + flash + munculkan teks
+      flash.classList.add('hit');
+      card.classList.add('card-shake');
+      onHit();
+    }, delay);
+  }
+
+  function playVisiMisiSequence() {
+    // Reset semua teks jadi kosong dulu
+    visiText.classList.remove('revealed');
+    misiItems.forEach((item) => item.classList.remove('revealed'));
+
+    // Kartu Visi muncul + goyang
+    triggerImpact(visiCard, () => {
+      visiText.classList.add('revealed');
+    }, 100);
+
+    // Kartu Misi muncul + goyang per poin beruntun
+    misiItems.forEach((item, index) => {
+      triggerImpact(misiCard, () => {
+        item.classList.add('revealed');
+      }, 550 + index * 380);
+    });
+  }
+
+  // Otomatis jalan saat user scroll sampai bagian Visi & Misi
+ // Otomatis jalan saat card benar-benar berada di area tengah layar
+const shotObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting && !hasFired) {
+      hasFired = true;
+      playVisiMisiSequence();
+    }
+  });
+}, {
+  rootMargin: '-25% 0px -25% 0px', // Memotong area atas & bawah 25%, jadi hanya trigger di tengah
+  threshold: 0.2
+});
+
+shotObserver.observe(arena);
+
+ 
+
+  // Tombol ulangi efek
+  replayShotBtn.addEventListener('click', () => {
+    playVisiMisiSequence();
+  });
+</script>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('.benefit-card'));
+  const benefitStage = document.getElementById('benefitStage');
+  const thumb = document.getElementById('psAnalogThumb');
+  const prevBtn = document.getElementById('analogPrevBtn');
+  const nextBtn = document.getElementById('analogNextBtn');
+
+  let activeIndex = 0;
+
+  function updateCarousel() {
+    const total = cards.length;
+    cards.forEach((card, i) => {
+      card.classList.remove('is-center', 'is-left', 'is-right');
+      const diff = (i - activeIndex + total) % total;
+
+      if (diff === 0) card.classList.add('is-center');
+      else if (diff === 1) card.classList.add('is-right');
+      else card.classList.add('is-left');
+    });
+  }
+
+  function shiftCarousel(dir) {
+    const total = cards.length;
+    activeIndex = (activeIndex + dir + total) % total;
+    updateCarousel();
+  }
+
+  // Tombol panah kiri/kanan di samping analog
+  prevBtn?.addEventListener('click', () => shiftCarousel(-1));
+  nextBtn?.addEventListener('click', () => shiftCarousel(1));
+
+  // Tap kartu samping langsung geser ke tengah (seperti tap skin di ML)
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (window.innerWidth < 640 && i !== activeIndex) {
+        activeIndex = i;
+        updateCarousel();
+      }
+    });
+  });
+
+  // Geser Analog PS + Swipe langsung di area kartu
+  let isDragging = false;
+  let startX = 0;
+  let stickOffsetX = 0;
+  const maxOffset = 34;
+
+  function onStart(clientX) {
+    isDragging = true;
+    startX = clientX;
+    thumb.style.transition = 'none';
+  }
+
+  function onMove(clientX) {
+    if (!isDragging) return;
+    stickOffsetX = Math.max(-maxOffset, Math.min(maxOffset, clientX - startX));
+    thumb.style.transform = `translateX(${stickOffsetX}px)`;
+  }
+
+  function onEnd() {
+    if (!isDragging) return;
+    isDragging = false;
+    thumb.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+    thumb.style.transform = 'translateX(0px)';
+
+    if (stickOffsetX > 16) shiftCarousel(1);
+    else if (stickOffsetX < -16) shiftCarousel(-1);
+
+    stickOffsetX = 0;
+  }
+
+  thumb?.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    onStart(e.clientX);
+  });
+  window.addEventListener('mousemove', (e) => onMove(e.clientX));
+  window.addEventListener('mouseup', onEnd);
+
+  thumb?.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    onStart(e.touches[0].clientX);
+  }, { passive: false });
+  window.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    onMove(e.touches[0].clientX);
+  }, { passive: false });
+  window.addEventListener('touchend', onEnd);
+
+  // Bonus: Swipe jari langsung di kartu (kayak geser skin di ML)
+  let cardSwipeStartX = 0;
+  benefitStage?.addEventListener('touchstart', (e) => {
+    cardSwipeStartX = e.touches[0].clientX;
+  }, { passive: true });
+  benefitStage?.addEventListener('touchend', (e) => {
+    const diffX = e.changedTouches[0].clientX - cardSwipeStartX;
+    if (diffX < -40) shiftCarousel(1);
+    else if (diffX > 40) shiftCarousel(-1);
+  }, { passive: true });
+
+  updateCarousel();
+</script>
+
+
+<script>
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    // Tunggu animasi progress bar selesai (1.4 detik), lalu tutup preloader
+    setTimeout(() => {
+      preloader.classList.add('hide-loader');
+      // Hapus elemen dari DOM setelah transisi selesai biar makin ringan
+      setTimeout(() => preloader.remove(), 650);
+    }, 1450);
+  });
+</script>
+</body>
+</html>
