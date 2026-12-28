@@ -264,6 +264,14 @@
     opacity: 0.55;
     z-index: 10;
   }
+
+  /* Kartu sisanya (saat jumlah kartu lebih dari 3) */
+.benefit-card.is-hidden {
+  transform: translateX(0) translateZ(-220px) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
 }
 
 
@@ -299,6 +307,46 @@
   background: linear-gradient(90deg, #3B462C, #DFC06B);
   border-radius: 999px;
   animation: fillBar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Efek Melayang Halus untuk Kartu Divisi */
+@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-divisi {
+  animation: floatCard 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Variasi jeda & durasi biar nggak gerak barengan */
+.float-delay-1 {
+  animation-duration: 4.2s;
+  animation-delay: 0s;
+}
+.float-delay-2 {
+  animation-duration: 4.8s;
+  animation-delay: 0.6s;
+}
+.float-delay-3 {
+  animation-duration: 4.5s;
+  animation-delay: 1.2s;
+}
+.float-delay-4 {
+  animation-duration: 5s;
+  animation-delay: 1.8s;
+}
+
+/* Berhenti melayang & sedikit naik saat kursor hover / disentuh */
+.float-divisi:hover {
+  animation-play-state: paused;
+  transform: translateY(-12px) !important;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.45);
 }
   </style>
 </head>
@@ -420,7 +468,7 @@
       <span class="font-mono text-xs text-armyBase font-bold tracking-widest uppercase">01 // Tentang Kami</span>
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkNav mt-2">Mengenal HMPS STI</h2>
       <p class="text-darkNav/75 mt-4 leading-relaxed">
-        HMPS STI adalah rumah bagi mahasiswa Sistem Teknologi Informasi ITB Semarang untuk menyalurkan aspirasi, berkolaborasi dalam proyek nyata, dan tumbuh bersama di bidang akademik maupun non-akademik.
+        HMPS STI ITB Semarang adalah ruang tumbuh bagi seluruh mahasiswa Sistem dan Teknologi Informasi—baik di Kampus Pusat maupun Kampus Ungaran. Lebih dari sekadar tempat rapat dan administrasi, di sini kamu bisa membangun circle belajar ngoding dari nol, menyalurkan ide kreatif hingga manajemen acara, serta menyuarakan aspirasi mahasiswa ke pihak kampus.
       </p>
     </div>
 
@@ -437,7 +485,7 @@
         </div>
 
         <blockquote id="visiText" class="shot-text relative z-10 font-display text-xl sm:text-2xl font-semibold leading-snug">
-          “Mewujudkan HMPS STI sebagai organisasi yang adaptif, inovatif, dan solid dalam mencetak mahasiswa teknologi yang berdaya saing.”
+          “Menjadikan HMPS STI ITB Semarang sebagai wadah organisasi mahasiswa yang aktif, adaptif terhadap teknologi, kolaboratif, dan berdampak nyata bagi mahasiswa maupun lingkungan sekitar.”
         </blockquote>
       </div>
 
@@ -455,15 +503,19 @@
         <ul class="relative z-10 space-y-4 text-darkNav/85 text-sm sm:text-base">
           <li class="misi-item shot-text flex items-start gap-3">
             <span class="font-mono text-armyBase font-bold">01</span>
-            <span>Membangun lingkungan belajar yang kolaboratif di bidang teknologi dan sistem informasi.</span>
+            <span>Mempererat Solidaritas antar mahasiswa STI lintas angkatan di Kampus Pusat dan Kampus Ungaran.</span>
           </li>
           <li class="misi-item shot-text flex items-start gap-3">
             <span class="font-mono text-armyBase font-bold">02</span>
-            <span>Menjadi jembatan aspirasi yang aktif antara mahasiswa STI dan pihak program studi.</span>
+            <span>Mengembangkan Kompetensi akademik dan non-akademik melalui ruang belajar, diskusi, dan proyek bersama.</span>
           </li>
           <li class="misi-item shot-text flex items-start gap-3">
             <span class="font-mono text-armyBase font-bold">03</span>
-            <span>Menghadirkan program kerja kreatif yang melatih kepemimpinan, komunikasi, dan kesiapan kerja.</span>
+            <span>Mewadahi Kreativitas & Karya mahasiswa di bidang teknologi, media kreatif, acara, dan kewirausahaan.</span>
+          </li>
+          <li class="misi-item shot-text flex items-start gap-3">
+            <span class="font-mono text-armyBase font-bold">04</span>
+            <span>Menjadi Jembatan Aspirasi yang responsif antara mahasiswa STI dan pihak program studi/kampus.</span>
           </li>
         </ul>
       </div>
@@ -494,9 +546,9 @@
           <div class="w-11 h-11 rounded-xl bg-goldBrand/20 border border-goldBrand/40 flex items-center justify-center text-goldBrand font-mono font-bold mb-5">
             </>
           </div>
-          <h3 class="font-display text-xl font-bold text-white mb-2">Upgrade Skill & Portofolio</h3>
+          <h3 class="font-display text-xl font-bold text-white mb-2">​Relasi Lintas Angkatan & Kampus</h3>
           <p class="text-creamLight/75 text-sm leading-relaxed">
-            Belajar langsung soal web, desain, manajemen acara, dan public speaking lewat kepanitiaan nyata.
+            Kenalan lebih dekat dengan senior, sesama maba, dan mahasiswa STI dari Kampus 1 & Kampus 2.
           </p>
         </div>
 
@@ -504,9 +556,9 @@
           <div class="w-11 h-11 rounded-xl bg-mintSoft/20 border border-mintSoft/40 flex items-center justify-center text-mintSoft font-mono font-bold mb-5">
             { }
           </div>
-          <h3 class="font-display text-xl font-bold text-white mb-2">Relasi & Koneksi Kating</h3>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Lingkungan Belajar IT (Study Club)</h3>
           <p class="text-creamLight/75 text-sm leading-relaxed">
-            Lebih dekat dengan kakak tingkat untuk sharing mata kuliah, proyek bareng, hingga info magang & kerja.
+            Akses sharing session, diskusi tugas/proyek, dan belajar skill praktis bareng (web, desain, data, dll).
           </p>
         </div>
 
@@ -514,9 +566,29 @@
           <div class="w-11 h-11 rounded-xl bg-goldBrand/20 border border-goldBrand/40 flex items-center justify-center text-goldBrand font-mono font-bold mb-5">
             ★
           </div>
-          <h3 class="font-display text-xl font-bold text-white mb-2">Pengalaman & Nilai Tambah CV</h3>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Pengalaman & Portofolio Nyata</h3>
           <p class="text-creamLight/75 text-sm leading-relaxed">
-            Bukti aktif berorganisasi di kampus yang jadi nilai plus saat melamar magang atau beasiswa.
+          Ikut terlibat langsung dalam kepanitiaan event, proyek kreatif, hingga kegiatan bisnis/danus yang bisa jadi nilai plus di CV.
+          </p>
+        </div>
+
+        <div class="benefit-card bg-armyBase/85 border border-creamLight/15 p-7 rounded-2xl card-hover" data-index="2">
+          <div class="w-11 h-11 rounded-xl bg-goldBrand/20 border border-goldBrand/40 flex items-center justify-center text-goldBrand font-mono font-bold mb-5">
+            ★
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Sertifikat & SK Keaktifan</h3>
+          <p class="text-creamLight/75 text-sm leading-relaxed">
+             Poin penting untuk kelengkapan berkas kemahasiswaan, beasiswa, dan kebutuhan portofolio karier.
+          </p>
+        </div>
+        <div class="benefit-card bg-armyBase/85 border border-creamLight/15 p-7 rounded-2xl card-hover" data-index="2">
+          <div class="w-11 h-11 rounded-xl bg-goldBrand/20 border border-goldBrand/40 flex items-center justify-center text-goldBrand font-mono font-bold mb-5">
+            ★
+          </div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Akses Info Lebih Cepat</h3>
+          <p class="text-creamLight/75 text-sm leading-relaxed">
+            Update duluan soal info lomba IT, magang, workshop, hingga agenda penting prodi.
+
           </p>
         </div>
       </div>
@@ -538,41 +610,40 @@
   </div>
 </section>
 
-  <!-- 4. DIVISI / DEPARTEMEN (KEMBALI KE #3B462C + KARTU KONTRAS PUTIH/CREAM) -->
-  <section id="divisi" class="py-20 px-5 reveal">
-    <div class="max-w-6xl mx-auto">
-      <div class="mb-12">
-        <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">03 // Struktur Organisasi</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-creamLight mt-2">Pilih Divisi Sesuai Minatmu</h2>
+ <section id="divisi" class="py-20 px-5 reveal">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-12">
+      <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">03 // Struktur Organisasi</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-creamLight mt-2">Pilih Divisi Sesuai Minatmu</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover float-divisi float-delay-1">
+        <span class="font-mono text-xs text-armyBase font-bold">DIVISI 01</span>
+        <h3 class="font-display text-lg font-bold mt-1 mb-2">BPH (Inti)</h3>
+        <p class="text-darkNav/75 text-sm leading-relaxed">Mengatur arah gerak organisasi, administrasi, dan keuangan (Ketua, Wakil, Sekretaris, Bendahara).</p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
-          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 01</span>
-          <h3 class="font-display text-lg font-bold mt-1 mb-2">BPH (Inti)</h3>
-          <p class="text-darkNav/75 text-sm leading-relaxed">Mengatur arah gerak organisasi, administrasi, dan keuangan (Ketua, Wakil, Sekretaris, Bendahara).</p>
-        </div>
+      <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover float-divisi float-delay-2">
+        <span class="font-mono text-xs text-armyBase font-bold">DIVISI 02</span>
+        <h3 class="font-display text-lg font-bold mt-1 mb-2">PSDM</h3>
+        <p class="text-darkNav/75 text-sm leading-relaxed">Fokus pada pengembangan skill mahasiswa, kaderisasi, dan menjaga kekompakan anggota.</p>
+      </div>
 
-        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
-          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 02</span>
-          <h3 class="font-display text-lg font-bold mt-1 mb-2">PSDM</h3>
-          <p class="text-darkNav/75 text-sm leading-relaxed">Fokus pada pengembangan skill mahasiswa, kaderisasi, dan menjaga kekompakan anggota.</p>
-        </div>
+      <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover float-divisi float-delay-3">
+        <span class="font-mono text-xs text-armyBase font-bold">DIVISI 03</span>
+        <h3 class="font-display text-lg font-bold mt-1 mb-2">Kominfo</h3>
+        <p class="text-darkNav/75 text-sm leading-relaxed">Mengelola desain grafis, konten media sosial, dokumentasi acara, dan publikasi digital.</p>
+      </div>
 
-        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
-          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 03</span>
-          <h3 class="font-display text-lg font-bold mt-1 mb-2">Kominfo</h3>
-          <p class="text-darkNav/75 text-sm leading-relaxed">Mengelola desain grafis, konten media sosial, dokumentasi acara, dan publikasi digital.</p>
-        </div>
-
-        <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover">
-          <span class="font-mono text-xs text-armyBase font-bold">DIVISI 04</span>
-          <h3 class="font-display text-lg font-bold mt-1 mb-2">Humas / Riset</h3>
-          <p class="text-darkNav/75 text-sm leading-relaxed">Membangun relasi eksternal, kolaborasi antar kampus, dan riset teknologi terkini.</p>
-        </div>
+      <div class="bg-creamLight text-darkNav p-6 rounded-2xl shadow-lg card-hover float-divisi float-delay-4">
+        <span class="font-mono text-xs text-armyBase font-bold">DIVISI 04</span>
+        <h3 class="font-display text-lg font-bold mt-1 mb-2">Humas / Riset</h3>
+        <p class="text-darkNav/75 text-sm leading-relaxed">Membangun relasi eksternal, kolaborasi antar kampus, dan riset teknologi terkini.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- 5. PROGRAM KERJA (KONTRAS TERANG / CREAM) -->
   <section id="proker" class="py-20 px-5 bg-creamLight bg-grid-dark text-darkNav reveal">
@@ -606,43 +677,20 @@
 
   <!-- 6. ALUR PENDAFTARAN (KONTRAS GELAP #141910) -->
   <section id="daftar" class="py-20 px-5 reveal">
-    <div class="max-w-5xl mx-auto bg-darkNav p-8 sm:p-12 rounded-3xl border border-goldBrand/35 shadow-2xl">
-      <div class="text-center mb-10">
-        <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">05 // Open Recruitment</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Alur Pendaftaran</h2>
-        <p class="text-creamLight/75 text-sm sm:text-base mt-2">Cukup 4 langkah mudah untuk resmi jadi bagian dari HMPS STI.</p>
-      </div>
+  <div class="max-w-3xl mx-auto bg-darkNav p-8 sm:p-14 rounded-3xl border border-goldBrand/35 shadow-2xl text-center">
+    <span class="font-mono text-xs text-goldBrand tracking-widest uppercase">05 // Open Recruitment</span>
+    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
+      Yuk, Jadi Bagian dari <span class="text-goldBrand">HMPS STI</span>
+    </h2>
+    <p class="text-creamLight/75 text-sm sm:text-base mt-4 mb-9 max-w-lg mx-auto leading-relaxed">
+      Nggak harus jago dulu, yang penting mau belajar bareng. Langsung daftarkan dirimu lewat formulir di bawah ini!
+    </p>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-        <div class="bg-armyBase/45 p-5 rounded-xl border border-creamLight/10">
-          <span class="font-mono text-2xl font-bold text-goldBrand">01</span>
-          <h4 class="font-display font-bold text-white mt-2">Isi Formulir</h4>
-          <p class="text-creamLight/70 text-xs mt-1">Lengkapi data diri dan pilih divisi yang kamu minati.</p>
-        </div>
-        <div class="bg-armyBase/45 p-5 rounded-xl border border-creamLight/10">
-          <span class="font-mono text-2xl font-bold text-goldBrand">02</span>
-          <h4 class="font-display font-bold text-white mt-2">Wawancara Santai</h4>
-          <p class="text-creamLight/70 text-xs mt-1">Sesi ngobrol santai bareng pengurus buat saling kenal.</p>
-        </div>
-        <div class="bg-armyBase/45 p-5 rounded-xl border border-creamLight/10">
-          <span class="font-mono text-2xl font-bold text-goldBrand">03</span>
-          <h4 class="font-display font-bold text-white mt-2">Pengumuman</h4>
-          <p class="text-creamLight/70 text-xs mt-1">Cek hasil seleksi lewat grup atau Instagram resmi.</p>
-        </div>
-        <div class="bg-armyBase/45 p-5 rounded-xl border border-goldBrand/40">
-          <span class="font-mono text-2xl font-bold text-mintSoft">04</span>
-          <h4 class="font-display font-bold text-white mt-2">Welcome Party</h4>
-          <p class="text-creamLight/70 text-xs mt-1">Resmi dilantik dan mulai berkarya bareng HMPS STI!</p>
-        </div>
-      </div>
-
-      <div class="text-center">
-        <a href="https://script.google.com/macros/s/AKfycbyXP-FDaGywiqsTIqIThEr_o0PsUkGmLGzqty3j4a_dFz_r1vAywv0L8cov6cNHxbht/exec" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-goldBrand hover:bg-[#ebd183] text-darkNav font-bold text-base transition shadow-xl">
-          Isi Formulir Pendaftaran Sekarang →
-        </a>
-      </div>
-    </div>
-  </section>
+    <a href="https://script.google.com/macros/s/AKfycbyXP-FDaGywiqsTIqIThEr_o0PsUkGmLGzqty3j4a_dFz_r1vAywv0L8cov6cNHxbht/exec" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-goldBrand hover:bg-[#ebd183] text-darkNav font-bold text-base transition shadow-xl">
+      Isi Formulir Pendaftaran Sekarang →
+    </a>
+  </div>
+</section>
 
   <!-- 7. FAQ (KONTRAS #212819) -->
   <section id="faq" class="py-20 px-5 bg-deepCard text-creamLight reveal">
@@ -696,7 +744,7 @@
         <a href="https://instagram.com/hmps.sti_itbsemarang" target="_blank" class="hover:text-goldBrand transition">
           Instagram: @hmps.sti_itbsemarang
         </a>
-        <a href="https://wa.me/6281234567890" target="_blank" class="hover:text-goldBrand transition">
+        <a href="https://wa.me/6281344386964" target="_blank" class="hover:text-goldBrand transition">
           Contact Person (WA)
         </a>
       </div>
@@ -904,18 +952,23 @@ shotObserver.observe(arena);
 
   let activeIndex = 0;
 
-  function updateCarousel() {
-    const total = cards.length;
-    cards.forEach((card, i) => {
-      card.classList.remove('is-center', 'is-left', 'is-right');
-      const diff = (i - activeIndex + total) % total;
+ function updateCarousel() {
+  const total = cards.length;
+  cards.forEach((card, i) => {
+    card.classList.remove('is-center', 'is-left', 'is-right', 'is-hidden');
+    const diff = (i - activeIndex + total) % total;
 
-      if (diff === 0) card.classList.add('is-center');
-      else if (diff === 1) card.classList.add('is-right');
-      else card.classList.add('is-left');
-    });
-  }
-
+    if (diff === 0) {
+      card.classList.add('is-center');
+    } else if (diff === 1) {
+      card.classList.add('is-right');
+    } else if (diff === total - 1) {
+      card.classList.add('is-left');
+    } else {
+      card.classList.add('is-hidden'); // Sembunyikan kartu lainnya biar nggak menumpuk
+    }
+  });
+}
   function shiftCarousel(dir) {
     const total = cards.length;
     activeIndex = (activeIndex + dir + total) % total;
