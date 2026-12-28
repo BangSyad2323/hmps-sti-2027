@@ -960,17 +960,30 @@
 
   // Trigger otomatis saat user pertama kali klik/sentuh layar di mana saja
   function triggerFirstInteraction(e) {
-    if (hasAutoPlayed) return;
-    // Jangan dobel-trigger kalau yang pertama diklik justru tombol musiknya
-    if (e.target.closest('#musicToggleBtn')) {
-      hasAutoPlayed = true;
-      return;
-    }
+  if (hasAutoPlayed) return;
+  if (e.target.closest('#musicToggleBtn')) {
     hasAutoPlayed = true;
-    playMusic();
+    cleanupListeners();
+    return;
   }
 
-  document.addEventListener('pointerdown', triggerFirstInteraction, { once: true });
+  bgMusic.play().then(() => {
+    hasAutoPlayed = true;
+    setMusicUI(true);
+    cleanupListeners(); // Baru hapus listener kalau musik SUDAH benar-benar bunyi
+  }).catch(() => {
+    // Kalau Chrome masih nahan (misal baru scroll), biarkan listener aktif untuk klik berikutnya
+  });
+}
+
+function cleanupListeners() {
+  document.removeEventListener('click', triggerFirstInteraction);
+  document.removeEventListener('touchend', triggerFirstInteraction);
+}
+
+// Pakai click & touchend (didukung penuh oleh Chrome Desktop & HP)
+document.addEventListener('click', triggerFirstInteraction);
+document.addEventListener('touchend', triggerFirstInteraction);
 
   // Tombol Play / Pause manual
   musicBtn.addEventListener('click', () => {
